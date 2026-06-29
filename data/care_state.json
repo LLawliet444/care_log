@@ -1,0 +1,417 @@
+{
+  "patient": {
+    "name": "外婆",
+    "caregiver_greeting": "早上好，照顾者",
+    "subtitle": "我们一起陪伴外婆慢慢恢复",
+    "discharge_condition": "肠梗阻恢复观察",
+    "day": 1,
+    "plan_days": 14,
+    "family_group": "家属群"
+  },
+  "record": {
+    "symptoms": {
+      "pain": "轻微",
+      "bloating": "轻微",
+      "vomiting": "无",
+      "gas": "有",
+      "bowel_movement": "1次/正常"
+    },
+    "reaction_note": "饭后轻微腹痛，30分钟后缓解",
+    "meals": [
+      {
+        "time": "08:00",
+        "name": "小米粥 + 蒸蛋羹",
+        "amount": "半碗",
+        "reaction": "平稳"
+      },
+      {
+        "time": "12:10",
+        "name": "米汤 + 土豆泥 + 鱼肉泥",
+        "amount": "小半碗",
+        "reaction": "饭后轻微腹痛"
+      }
+    ],
+    "messages": [
+      {
+        "author": "妈妈",
+        "relation": "女儿",
+        "text": "辛苦啦！记得午后散散步",
+        "time": "08:10"
+      },
+      {
+        "author": "大哥",
+        "relation": "外孙",
+        "text": "我晚上视频看看外婆",
+        "time": "09:05"
+      }
+    ],
+    "history": [
+      {
+        "label": "第3天",
+        "summary": "白粥和米汤为主，无呕吐，有排气，整体稳定"
+      },
+      {
+        "label": "第2天",
+        "summary": "仍偏虚弱，建议继续清淡，小口慢吃"
+      }
+    ]
+  },
+  "profile": {
+    "caregiver_name": "妈妈",
+    "relation": "主要照护者",
+    "contact_mode": "家属群同步"
+  },
+  "updated_at": "2026-06-30T07:36:44.955229",
+  "daily_records": {
+    "1": {
+      "symptoms": {
+        "pain": "轻微",
+        "bloating": "轻微",
+        "vomiting": "无",
+        "gas": "不确定",
+        "bowel_movement": "无"
+      },
+      "reaction_note": "今天刚回家，先少量喝温水，暂时没有明显加重。",
+      "meals": [
+        {
+          "time": "08:20",
+          "name": "温水",
+          "amount": "几小口",
+          "reaction": "平稳"
+        },
+        {
+          "time": "11:40",
+          "name": "米汤",
+          "amount": "半小碗",
+          "reaction": "平稳"
+        }
+      ],
+      "history_summary": "刚回家，以温水和米汤为主，重点观察排气、腹胀和精神状态。"
+    },
+    "2": {
+      "symptoms": {
+        "pain": "轻微",
+        "bloating": "轻微",
+        "vomiting": "无",
+        "gas": "有",
+        "bowel_movement": "无"
+      },
+      "reaction_note": "白粥少量能接受，饭后有轻微发紧感，但能慢慢缓解。",
+      "meals": [
+        {
+          "time": "08:00",
+          "name": "白粥",
+          "amount": "小半碗",
+          "reaction": "平稳"
+        },
+        {
+          "time": "12:10",
+          "name": "米汤",
+          "amount": "半碗",
+          "reaction": "饭后轻微发紧"
+        }
+      ],
+      "history_summary": "开始尝试白粥，整体还能接受，继续少量多餐。"
+    },
+    "3": {
+      "symptoms": {
+        "pain": "轻微",
+        "bloating": "无",
+        "vomiting": "无",
+        "gas": "有",
+        "bowel_movement": "1次/正常"
+      },
+      "reaction_note": "白粥和米汤为主，无呕吐，有排气，整体比昨天稳定。",
+      "meals": [
+        {
+          "time": "08:10",
+          "name": "白粥",
+          "amount": "半碗",
+          "reaction": "平稳"
+        },
+        {
+          "time": "12:00",
+          "name": "藕粉",
+          "amount": "半碗",
+          "reaction": "平稳"
+        }
+      ],
+      "history_summary": "白粥和米汤为主，无呕吐，有排气，整体稳定。"
+    },
+    "4": {
+      "symptoms": {
+        "pain": "轻微",
+        "bloating": "轻微",
+        "vomiting": "无",
+        "gas": "有",
+        "bowel_movement": "1次/正常"
+      },
+      "reaction_note": "饭后轻微腹痛，30分钟后缓解。",
+      "meals": [
+        {
+          "time": "08:00",
+          "name": "小米粥 + 蒸蛋羹",
+          "amount": "半碗",
+          "reaction": "平稳"
+        },
+        {
+          "time": "12:10",
+          "name": "米汤 + 土豆泥 + 鱼肉泥",
+          "amount": "小半碗",
+          "reaction": "饭后轻微腹痛"
+        }
+      ],
+      "history_summary": "开始半流食，饭后有轻微腹痛，但可以缓解。"
+    },
+    "5": {
+      "symptoms": {
+        "pain": "轻微",
+        "bloating": "无",
+        "vomiting": "无",
+        "gas": "有",
+        "bowel_movement": "1次/正常"
+      },
+      "reaction_note": "新增南瓜粥后没有明显不适，今天整体更稳一点。",
+      "meals": [
+        {
+          "time": "08:00",
+          "name": "南瓜粥",
+          "amount": "半碗",
+          "reaction": "平稳"
+        },
+        {
+          "time": "12:20",
+          "name": "烂面 + 蒸蛋羹",
+          "amount": "小半碗",
+          "reaction": "平稳"
+        }
+      ],
+      "history_summary": "尝试新增一种温和食物，没有明显加重。"
+    },
+    "6": {
+      "symptoms": {
+        "pain": "无",
+        "bloating": "轻微",
+        "vomiting": "无",
+        "gas": "有",
+        "bowel_movement": "1次/正常"
+      },
+      "reaction_note": "晚上如果吃快了会有一点胀，放慢节奏后能缓解。",
+      "meals": [
+        {
+          "time": "08:15",
+          "name": "蒸蛋羹 + 小米粥",
+          "amount": "半碗",
+          "reaction": "平稳"
+        },
+        {
+          "time": "18:00",
+          "name": "鱼肉泥 + 土豆泥",
+          "amount": "几勺",
+          "reaction": "有点腹胀"
+        }
+      ],
+      "history_summary": "半流食耐受总体不错，但晚上仍要控制节奏。"
+    },
+    "7": {
+      "symptoms": {
+        "pain": "无",
+        "bloating": "轻微",
+        "vomiting": "无",
+        "gas": "有",
+        "bowel_movement": "1次/正常"
+      },
+      "reaction_note": "开始试软面条，饭后有轻微胀感，先继续观察。",
+      "meals": [
+        {
+          "time": "08:10",
+          "name": "软面条",
+          "amount": "小半碗",
+          "reaction": "有点腹胀"
+        },
+        {
+          "time": "12:00",
+          "name": "豆腐 + 菜泥",
+          "amount": "几勺",
+          "reaction": "平稳"
+        }
+      ],
+      "history_summary": "进入软食阶段第一天，新增软面后略有胀感。"
+    },
+    "8": {
+      "symptoms": {
+        "pain": "无",
+        "bloating": "无",
+        "vomiting": "无",
+        "gas": "有",
+        "bowel_movement": "1次/正常"
+      },
+      "reaction_note": "餐次更规律后，今天整体比较舒服。",
+      "meals": [
+        {
+          "time": "08:00",
+          "name": "软米饭 + 蒸南瓜",
+          "amount": "小半碗",
+          "reaction": "平稳"
+        },
+        {
+          "time": "12:15",
+          "name": "烂面 + 豆腐",
+          "amount": "半碗",
+          "reaction": "平稳"
+        }
+      ],
+      "history_summary": "规律进食后更稳定，可以继续按节奏前进。"
+    },
+    "9": {
+      "symptoms": {
+        "pain": "轻微",
+        "bloating": "无",
+        "vomiting": "无",
+        "gas": "有",
+        "bowel_movement": "2-3次/偏稀"
+      },
+      "reaction_note": "加了瘦肉末后排便有点偏稀，今天先别再加新食物。",
+      "meals": [
+        {
+          "time": "08:20",
+          "name": "软饭 + 豆腐",
+          "amount": "半碗",
+          "reaction": "平稳"
+        },
+        {
+          "time": "12:00",
+          "name": "瘦肉末粥",
+          "amount": "小半碗",
+          "reaction": "偏稀便"
+        }
+      ],
+      "history_summary": "尝试更进一步后排便偏稀，建议先稳住。"
+    },
+    "10": {
+      "symptoms": {
+        "pain": "无",
+        "bloating": "轻微",
+        "vomiting": "无",
+        "gas": "有",
+        "bowel_movement": "1次/正常"
+      },
+      "reaction_note": "把饮食退回清淡一点后，今天状态又稳定下来。",
+      "meals": [
+        {
+          "time": "08:00",
+          "name": "软饭 + 蒸蛋",
+          "amount": "半碗",
+          "reaction": "平稳"
+        },
+        {
+          "time": "12:10",
+          "name": "鱼肉 + 菜泥",
+          "amount": "几勺",
+          "reaction": "平稳"
+        }
+      ],
+      "history_summary": "回退清淡后恢复稳定，可以准备软食收尾。"
+    },
+    "11": {
+      "symptoms": {
+        "pain": "无",
+        "bloating": "无",
+        "vomiting": "无",
+        "gas": "有",
+        "bowel_movement": "1次/正常"
+      },
+      "reaction_note": "接近巩固期，今天没有明显不舒服。",
+      "meals": [
+        {
+          "time": "08:10",
+          "name": "软饭 + 鸡蛋",
+          "amount": "半碗",
+          "reaction": "平稳"
+        },
+        {
+          "time": "18:00",
+          "name": "清炖鱼块",
+          "amount": "几块",
+          "reaction": "平稳"
+        }
+      ],
+      "history_summary": "进入巩固期，整体稳定，继续清淡就好。"
+    },
+    "12": {
+      "symptoms": {
+        "pain": "无",
+        "bloating": "无",
+        "vomiting": "无",
+        "gas": "有",
+        "bowel_movement": "1次/正常"
+      },
+      "reaction_note": "饮食开始接近日常，但还是维持七成量更舒服。",
+      "meals": [
+        {
+          "time": "08:00",
+          "name": "软饭 + 炖菜",
+          "amount": "半碗",
+          "reaction": "平稳"
+        },
+        {
+          "time": "12:00",
+          "name": "鱼肉 + 鸡蛋",
+          "amount": "少量",
+          "reaction": "平稳"
+        }
+      ],
+      "history_summary": "逐步恢复日常节奏，但量控制住会更稳。"
+    },
+    "13": {
+      "symptoms": {
+        "pain": "无",
+        "bloating": "轻微",
+        "vomiting": "无",
+        "gas": "有",
+        "bowel_movement": "1次/正常"
+      },
+      "reaction_note": "晚上稍微吃快一点会有点胀，提醒全家别松劲太早。",
+      "meals": [
+        {
+          "time": "08:10",
+          "name": "清淡家常菜",
+          "amount": "半碗",
+          "reaction": "平稳"
+        },
+        {
+          "time": "18:10",
+          "name": "软饭 + 炖菜",
+          "amount": "七成饱",
+          "reaction": "有点腹胀"
+        }
+      ],
+      "history_summary": "接近尾声也仍有小波动，吃快吃多还是会不舒服。"
+    },
+    "14": {
+      "symptoms": {
+        "pain": "无",
+        "bloating": "无",
+        "vomiting": "无",
+        "gas": "有",
+        "bowel_movement": "1次/正常"
+      },
+      "reaction_note": "14天收尾，整体稳定，可以把经验整理给家里以后继续用。",
+      "meals": [
+        {
+          "time": "08:00",
+          "name": "软饭 + 清炖鱼",
+          "amount": "半碗",
+          "reaction": "平稳"
+        },
+        {
+          "time": "12:10",
+          "name": "清淡家常菜",
+          "amount": "七成饱",
+          "reaction": "平稳"
+        }
+      ],
+      "history_summary": "14天恢复收尾，整体稳定，适合整理复诊和照护经验。"
+    }
+  }
+}

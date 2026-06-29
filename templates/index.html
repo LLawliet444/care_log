@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>出院照护助手</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    />
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <main class="phone-frame">
+        <section id="tab-home" class="tab-panel is-active">
+          <div id="home-view"></div>
+        </section>
+
+        <section id="tab-records" class="tab-panel">
+          <div class="panel-page">
+            <div class="page-header">
+              <h2>记录</h2>
+              <p>最近的照护轨迹和症状变化都会留在这里。</p>
+            </div>
+            <div id="records-view" class="stack-card"></div>
+          </div>
+        </section>
+
+        <section id="tab-quick" class="tab-panel">
+          <div class="panel-page">
+            <div class="page-header">
+              <h2>快速记录</h2>
+              <p>家里有人刚吃完、刚不舒服，随手记一下就行。</p>
+            </div>
+            <form id="quick-form" class="stack-card form-card">
+              <label>
+                <span>吃了什么</span>
+                <input name="meal" placeholder="例如：白粥 + 蒸蛋羹" required />
+              </label>
+              <label>
+                <span>之后反应</span>
+                <select name="reaction">
+                  <option>平稳</option>
+                  <option>饭后轻微腹痛</option>
+                  <option>有点腹胀</option>
+                  <option>偏稀便</option>
+                </select>
+              </label>
+              <label>
+                <span>补充说明</span>
+                <textarea name="note" rows="4" placeholder="例如：饭后半小时缓解"></textarea>
+              </label>
+              <button class="primary-button" type="submit">保存这次记录</button>
+            </form>
+          </div>
+        </section>
+
+        <section id="tab-food" class="tab-panel">
+          <div class="panel-page">
+            <div class="page-header">
+              <h2>饮食</h2>
+              <p>按照当前恢复阶段，先吃得稳，再慢慢往前走。</p>
+            </div>
+            <div id="food-view"></div>
+          </div>
+        </section>
+
+        <section id="tab-profile" class="tab-panel">
+          <div class="panel-page">
+            <div class="page-header">
+              <h2>我的</h2>
+              <p>这里放照护方式、同步渠道和家属留言。</p>
+            </div>
+            <div id="profile-view"></div>
+            <form id="message-form" class="stack-card form-card compact-form">
+              <h3>给家人留一句话</h3>
+              <div class="two-up">
+                <label>
+                  <span>称呼</span>
+                  <input name="author" value="你" required />
+                </label>
+                <label>
+                  <span>关系</span>
+                  <input name="relation" value="家属" required />
+                </label>
+              </div>
+              <label>
+                <span>内容</span>
+                <textarea name="text" rows="3" placeholder="例如：晚饭后先别加新食物"></textarea>
+              </label>
+              <button class="primary-button ghost-green" type="submit">同步到家属页</button>
+            </form>
+          </div>
+        </section>
+
+        <nav class="bottom-nav">
+          <button class="nav-item is-active" data-tab="home"><i class="bi bi-house-heart"></i><span>首页</span></button>
+          <button class="nav-item" data-tab="records"><i class="bi bi-journal-text"></i><span>记录</span></button>
+          <button class="nav-item nav-accent" data-tab="quick"><i class="bi bi-plus-lg"></i><span>快速记录</span></button>
+          <button class="nav-item" data-tab="food"><i class="bi bi-bowl-hot"></i><span>饮食</span></button>
+          <button class="nav-item" data-tab="profile"><i class="bi bi-person-heart"></i><span>我的</span></button>
+        </nav>
+      </main>
+    </div>
+
+    <div id="overlay-root" class="overlay-root" hidden>
+      <div class="overlay-backdrop" data-close-overlay></div>
+      <section class="sheet-panel">
+        <div class="sheet-handle"></div>
+        <div class="sheet-header">
+          <div>
+            <h2 id="sheet-title"></h2>
+            <p id="sheet-subtitle"></p>
+          </div>
+          <button class="sheet-close" data-close-overlay><i class="bi bi-x-lg"></i></button>
+        </div>
+        <div id="sheet-body" class="sheet-body"></div>
+      </section>
+    </div>
+
+    <script src="/static/app.js" type="module"></script>
+  </body>
+</html>
