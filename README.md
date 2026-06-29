@@ -125,6 +125,10 @@ uvicorn app:app --host 127.0.0.1 --port 8008 --reload
 - **更换前端风格**：编辑 [static/styles.css](static/styles.css) 与 [static/app.js](static/app.js)。
 - **扩展症状项**：在 `SYMPTOM_META` 增加配置，并在 `compute_risk` 中加入对应判定逻辑。
 
+## License
+
+本项目采用 [MIT License](LICENSE) 开源协议，允许自由使用、修改和分发，请在保留版权声明的前提下使用。
+
 ## 免责声明
 
 本项目仅用于家庭照护的辅助记录与提示，不构成医学诊断或治疗建议。出现持续不适、预警症状时请以医生意见为准，必要时及时复诊。
