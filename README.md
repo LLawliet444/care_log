@@ -16,7 +16,7 @@
 
 - **后端**：Python + FastAPI + Uvicorn
 - **模板**：Jinja2（仅渲染入口 `index.html`）
-- **前端**：原生 HTML / CSS / JavaScript，使用 Bootstrap Icons 与 Noto Sans SC 字体
+- **前端**：原生 HTML / CSS / JavaScript，使用本地托管的 Bootstrap Icons 与系统字体（无外链依赖）
 - **数据存储**：本地 JSON 文件（`data/care_state.json`）
 
 ## 目录结构
@@ -29,10 +29,15 @@ care_log/
 │   └── care_state.json    # 运行时状态（首次启动自动生成）
 ├── templates/
 │   └── index.html         # 单页入口模板
-└── static/
-    ├── app.js             # 前端交互与接口调用
-    ├── styles.css         # 样式（手机框架、卡片、Tab 等）
-    └── assets/            # 头像与插画资源
+├── static/
+│   ├── app.js             # 前端交互与接口调用
+│   ├── styles.css         # 样式（手机框架、卡片、Tab 等）
+│   ├── assets/            # 头像与插画资源
+│   └── vendor/            # 本地化的第三方资源（Bootstrap Icons）
+└── deploy/                # 部署相关模板
+    ├── .env.example       # 环境变量示例（密钥、数据目录等）
+    ├── care_log.service   # systemd unit 模板
+    └── care_log.nginx     # Nginx 反向代理配置模板
 ```
 
 ## 快速开始
@@ -71,15 +76,18 @@ uvicorn app:app --host 127.0.0.1 --port 8008 --reload
 
 | 方法 | 路径 | 说明 |
 | ---- | ---- | ---- |
-| GET  | `/` | 渲染单页前端入口 |
-| GET  | `/api/dashboard` | 获取当天仪表盘全量数据（患者、阶段、进度、记录、风险、计划、饮食指南等） |
+| GET  | `/` | 渲染单页前端入口（设置 `CARE_APP_KEY` 后需 `?key=xxx` 访问） |
+| GET  | `/health` | 健康检查，返回 `{"status":"ok"}`，供监控/SLB 探测，不受鉴权影响 |
+| GET  | `/api/dashboard` | 获取当天仪表盘全量数据 |
 | POST | `/api/checkin` | 更新当日某项症状，入参 `{ "key": "pain", "value": "轻微" }` |
 | POST | `/api/summary` | 刷新当日总结与风险等级 |
 | POST | `/api/quick-record` | 快速记录一餐，入参 `{ "meal", "reaction", "note" }` |
 | POST | `/api/messages` | 新增家属群留言，入参 `{ "author", "relation", "text" }` |
 | POST | `/api/day` | 切换当前查看的天数，入参 `{ "day": 1 }` |
 
-可访问 [http://127.0.0.1:8008/docs](http://127.0.0.1:8008/docs) 查看交互式 API 文档。
+> 鉴权：设置环境变量 `CARE_APP_KEY` 后，`/` 与所有 `/api/*` 接口均校验，可通过请求头 `X-App-Key`、查询参数 `?key=xxx` 或 cookie 提供密钥。留空时全部开放。
+
+可访问 [http://127.0.0.1:8008/docs](http://127.0.0.1:8008/docs) 查看交互式 API 文档（设置 `CARE_DISABLE_DOCS` 后将隐藏）。
 
 ## 业务概念
 
@@ -124,6 +132,79 @@ uvicorn app:app --host 127.0.0.1 --port 8008 --reload
 - **换患者/照护者信息**：编辑 `default_state()`，或直接修改生成后的 `data/care_state.json`。
 - **更换前端风格**：编辑 [static/styles.css](static/styles.css) 与 [static/app.js](static/app.js)。
 - **扩展症状项**：在 `SYMPTOM_META` 增加配置，并在 `compute_risk` 中加入对应判定逻辑。
+
+## 部署到阿里云
+
+本节给出在阿里云 ECS（Ubuntu/Debian）上最小化上线的参考步骤。模板文件位于 [deploy/](deploy/)。
+
+### 0. 前置准备
+
+- 一台阿里云 ECS（大陆地域需要在域名接入前完成 **ICP 备案**）。
+- 安全组放行 80/443 端口，8008 端口**不要**对公网开放（仅本机访问）。
+- 域名解析到 ECS 公网 IP（备案通过后）。
+
+### 1. 上传代码并安装依赖
+
+```bash
+sudo mkdir -p /opt/care_log
+sudo chown $USER /opt/care_log
+git clone git@github.com:LLawliet444/care_log.git /opt/care_log
+cd /opt/care_log
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+```
+
+### 2. 配置环境变量
+
+```bash
+cp deploy/.env.example .env
+# 生成密钥并写入 CARE_APP_KEY
+python3 -c "import secrets; print(secrets.token_urlsafe(24))"
+# 编辑 .env：填写 CARE_APP_KEY、可选 CARE_DATA_DIR、保留 CARE_DISABLE_DOCS=1
+sudo chown www-data:www-data .env && sudo chmod 600 .env
+```
+
+> 说明：设置 `CARE_APP_KEY` 后，首次需通过 `https://你的域名/?key=你的密钥` 访问，浏览器会写入 cookie，之后 30 天内无需重复输入；所有 `/api/*` 同样鉴权。留空则关闭鉴权（仅限内网/临时）。
+> 存储采用单个 JSON 文件，因此 uvicorn 使用 **单 worker**（见 service 模板），避免多进程并发写冲突。如需横向扩展请先改用 SQLite。
+
+### 3. 注册 systemd 服务
+
+```bash
+sudo cp deploy/care_log.service /etc/systemd/system/
+sudo systemctl daemon-reload
+sudo systemctl enable --now care_log
+sudo systemctl status care_log   # 确认 active
+curl -s 127.0.0.1:8008/health     # 应返回 {"status":"ok"}
+```
+
+### 4. 安装并配置 Nginx + HTTPS
+
+```bash
+sudo apt install -y nginx
+sudo cp deploy/care_log.nginx /etc/nginx/sites-available/care_log
+sudo ln -s /etc/nginx/sites-available/care_log /etc/nginx/sites-enabled/
+# 编辑 /etc/nginx/sites-available/care_log，把 server_name 改成你的域名
+sudo nginx -t && sudo systemctl reload nginx
+```
+
+启用 HTTPS（Let's Encrypt，域名需已备案并解析生效）：
+
+```bash
+sudo apt install -y certbot python3-certbot-nginx
+sudo certbot --nginx -d care.example.com   # 改成你的域名
+```
+
+### 5. 数据备份（建议）
+
+`data/care_state.json` 是唯一有状态的文件，建议每日定时打包到 OSS 或备份目录：
+
+```cron
+0 3 * * * tar -czf /var/backups/care_log_$(date +\%F).tar.gz /opt/care_log/data/
+```
+
+### 6. 访问
+
+打开 `https://你的域名/?key=你的密钥` 即可使用。后续在同一浏览器会自动保持登录。
 
 ## License
 

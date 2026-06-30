@@ -22,7 +22,7 @@
 
 body {
   margin: 0;
-  font-family: "Noto Sans SC", sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", sans-serif;
   background:
     radial-gradient(circle at top, rgba(240, 222, 190, 0.42), transparent 30%),
     linear-gradient(180deg, #fbf8f1 0%, #f3eee4 100%);

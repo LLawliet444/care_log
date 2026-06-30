@@ -1,24 +1,32 @@
 from __future__ import annotations
 
 import json
+import os
 from copy import deepcopy
 from datetime import datetime
 from pathlib import Path
 from typing import Any
 
-from fastapi import FastAPI, HTTPException
+from fastapi import Depends, FastAPI, HTTPException, status
+from fastapi.requests import Request
 from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
-from fastapi.requests import Request
 from pydantic import BaseModel
 
 
 BASE_DIR = Path(__file__).resolve().parent
-DATA_DIR = BASE_DIR / "data"
+DATA_DIR = Path(os.getenv("CARE_DATA_DIR", str(BASE_DIR / "data"))).resolve()
 DATA_FILE = DATA_DIR / "care_state.json"
 
-app = FastAPI(title="出院照护助手")
+APP_KEY = os.getenv("CARE_APP_KEY", "").strip()
+COOKIE_NAME = "care_app_key"
+
+app = FastAPI(
+    title="出院照护助手",
+    docs_url="/docs" if not os.getenv("CARE_DISABLE_DOCS") else None,
+    redoc_url=None,
+)
 app.mount("/static", StaticFiles(directory=BASE_DIR / "static"), name="static")
 templates = Jinja2Templates(directory=str(BASE_DIR / "templates"))
 
@@ -387,6 +395,29 @@ def ensure_state_file() -> None:
         DATA_FILE.write_text(json.dumps(default_state(), ensure_ascii=False, indent=2), encoding="utf-8")
 
 
+def _request_key(request: Request) -> str:
+    if APP_KEY == "":
+        return ""
+    header_key = request.headers.get("X-App-Key", "").strip()
+    if header_key:
+        return header_key
+    query_key = request.query_params.get("key", "").strip()
+    if query_key:
+        return query_key
+    cookie_key = request.cookies.get(COOKIE_NAME, "").strip()
+    return cookie_key
+
+
+def verify_appkey(request: Request) -> None:
+    if APP_KEY == "":
+        return
+    if _request_key(request) != APP_KEY:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="缺少或错误的访问密钥，请通过 ?key=xxx 访问。",
+        )
+
+
 def load_state() -> dict[str, Any]:
     ensure_state_file()
     state = json.loads(DATA_FILE.read_text(encoding="utf-8"))
@@ -560,18 +591,26 @@ def build_food_guide(current_stage_key: str) -> list[dict[str, Any]]:
     return guide
 
 
+@app.get("/health")
+async def health() -> dict[str, str]:
+    return {"status": "ok"}
+
+
 @app.get("/", response_class=HTMLResponse)
-async def index(request: Request) -> HTMLResponse:
-    return templates.TemplateResponse(request, "index.html", {})
+async def index(request: Request, _: None = Depends(verify_appkey)) -> HTMLResponse:
+    response = templates.TemplateResponse(request, "index.html", {})
+    if APP_KEY and request.query_params.get("key", "").strip() == APP_KEY:
+        response.set_cookie(COOKIE_NAME, APP_KEY, httponly=True, samesite="lax", max_age=60 * 60 * 24 * 30)
+    return response
 
 
 @app.get("/api/dashboard")
-async def dashboard() -> dict[str, Any]:
+async def dashboard(_: None = Depends(verify_appkey)) -> dict[str, Any]:
     return build_dashboard(load_state())
 
 
 @app.post("/api/checkin")
-async def update_checkin(payload: SymptomUpdate) -> dict[str, Any]:
+async def update_checkin(payload: SymptomUpdate, _: None = Depends(verify_appkey)) -> dict[str, Any]:
     if payload.key not in SYMPTOM_META:
         raise HTTPException(status_code=400, detail="未知症状项")
     state = load_state()
@@ -581,7 +620,7 @@ async def update_checkin(payload: SymptomUpdate) -> dict[str, Any]:
 
 
 @app.post("/api/summary")
-async def refresh_summary() -> dict[str, Any]:
+async def refresh_summary(_: None = Depends(verify_appkey)) -> dict[str, Any]:
     state = load_state()
     day = state["patient"]["day"]
     record = get_day_record(state, day)
@@ -589,7 +628,7 @@ async def refresh_summary() -> dict[str, Any]:
 
 
 @app.post("/api/quick-record")
-async def quick_record(payload: QuickRecord) -> dict[str, Any]:
+async def quick_record(payload: QuickRecord, _: None = Depends(verify_appkey)) -> dict[str, Any]:
     state = load_state()
     current_record = state["daily_records"][str(state["patient"]["day"])]
     record = {
@@ -606,7 +645,7 @@ async def quick_record(payload: QuickRecord) -> dict[str, Any]:
 
 
 @app.post("/api/messages")
-async def add_message(payload: MessageCreate) -> dict[str, Any]:
+async def add_message(payload: MessageCreate, _: None = Depends(verify_appkey)) -> dict[str, Any]:
     state = load_state()
     state["record"]["messages"].insert(
         0,
@@ -622,7 +661,7 @@ async def add_message(payload: MessageCreate) -> dict[str, Any]:
 
 
 @app.post("/api/day")
-async def select_day(payload: DaySelect) -> dict[str, Any]:
+async def select_day(payload: DaySelect, _: None = Depends(verify_appkey)) -> dict[str, Any]:
     state = load_state()
     total_days = int(state["patient"]["plan_days"])
     if payload.day < 1 or payload.day > total_days:

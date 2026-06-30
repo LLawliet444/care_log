@@ -10,5 +10,8 @@ venv/
 .vscode/
 .idea/
 
+# 环境变量 / 密钥，禁止提交
+.env
+
 # 本地运行时生成的状态数据（如需保留可注释掉此行）
 # data/care_state.json
